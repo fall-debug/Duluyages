@@ -1,0 +1,28 @@
+name: Build FallDebug MH2 ASI HUD
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install MinGW-w64 (32-bit x86)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++-mingw-w64-i686
+
+      - name: Compile MH2 FallDebug HUD ASI
+        run: |
+          i686-w64-mingw32-g++ -shared -static -O2 dllmain.cpp -o FallDebug_MH2_HUD.asi -lpsapi -lgdi32 -luser32
+
+      - name: Upload Ready-to-Use ASI
+        uses: actions/upload-artifact@v4
+        with:
+          name: FallDebug_MH2_HUD
+          path: FallDebug_MH2_HUD.asi
